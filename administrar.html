@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos básicos del documento -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Administración del catálogo: insertar, buscar, editar, eliminar y ordenar productos de Acero y Altura.">
+  <meta name="keywords" content="administrar catalogo, insertar producto, editar producto, eliminar producto">
+  <meta name="author" content="Grupo 04 - Taller de Programación Web - UTP">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#c9502b">
+  <title>Acero &amp; Altura | Administrar productos</title>
+
+  <!-- Icono (imagen PNG) propio y hojas de estilo externas -->
+  <link rel="icon" type="image/png" href="imagenes/favicon.png">
+  <!-- Hoja de estilos única (dividida en bloques) -->
+  <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body data-pagina="administrar">
+
+  <!-- Enlace de salto para accesibilidad -->
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra de avisos con texto deslizante -->
+  <div class="barra-aviso">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      <strong>Aviso:</strong> nuevo stock de adhesivos y selladores de alto rendimiento &mdash;
+      Mantenimiento preventivo de ascensores con 15 % de descuento este mes &mdash;
+      Atención de cotizaciones de lunes a sábado, de 8:00 a. m. a 6:00 p. m.
+    </marquee>
+  </div>
+
+  <!-- Encabezado: logotipo, control del menú móvil y menú de navegación -->
+  <header class="encabezado">
+    <div class="contenedor">
+
+      <a href="Inicio.html" class="logo">
+        <img class="logo-imagen" src="imagenes/logo.png" alt="Logotipo de Acero &amp; Altura">
+        <span class="logo-texto">Acero &amp; Altura
+          <span>Acabados &middot; Adhesivos &middot; Elevadores</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="control-menu" class="control-menu">
+      <label for="control-menu" class="boton-menu" title="Abrir o cerrar el menú de navegación">
+        <span></span>
+      </label>
+
+      <nav class="nav-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="Inicio.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="Contacto.html">Contacto</a></li>
+          <li class="tiene-submenu">
+            <a href="Registro.html" class="activo">Más</a>
+            <ul class="submenu">
+              <li><a href="Registro.html">Registro de clientes</a></li>
+              <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+              <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+              <li><a href="ubicacion.html">Ubicación y horarios</a></li>
+                          <li><a href="cotizacion.html" class="activo">Cotización y boleta</a></li>
+                          <li><a href="administrar.html">Administrar productos</a></li>
+              <li><a href="terminos.html">Términos y condiciones</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <p class="ruta-navegacion"><a href="Inicio.html">Inicio</a> &rsaquo; Administrar productos</p>
+        <h1>Administrar productos</h1>
+        <p>Inserte, busque, edite, elimine y ordene los productos del catálogo. Los cambios se guardan en este navegador
+           y se reflejan en la cotización y la boleta.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Resumen del catálogo</h2>
+        <div class="estadisticas" id="estadisticas-admin" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="seccion fondo-alterno">
+      <div class="contenedor">
+        <form class="formulario" id="formulario-producto" action="#" method="post" novalidate>
+          <h2 class="titulo-seccion" id="titulo-formulario">Insertar un producto nuevo</h2>
+
+          <ul class="lista-errores" id="errores-producto" role="alert" hidden></ul>
+
+          <fieldset>
+            <legend>Datos del producto</legend>
+
+            <div class="campo campo-doble">
+              <div>
+                <label for="codigo-producto">Código <span class="obligatorio">*</span></label>
+                <input type="text" id="codigo-producto" name="codigo" maxlength="6" placeholder="Ej. AC-104" autocomplete="off">
+                <small class="ayuda-campo">Formato AA-000. No se puede cambiar al editar.</small>
+              </div>
+              <div>
+                <label for="linea-producto">Línea <span class="obligatorio">*</span></label>
+                <select id="linea-producto" name="linea"></select>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="nombre-producto">Nombre <span class="obligatorio">*</span></label>
+              <input type="text" id="nombre-producto" name="nombre" maxlength="60" placeholder="Ej. Impermeabilizante acrílico" autocomplete="off">
+            </div>
+
+            <div class="campo campo-doble">
+              <div>
+                <label for="presentacion-producto">Presentación <span class="obligatorio">*</span></label>
+                <input type="text" id="presentacion-producto" name="presentacion" maxlength="40" placeholder="Ej. Balde de 4 kg" autocomplete="off">
+              </div>
+              <div>
+                <label for="precio-producto">Precio con IGV (S/) <span class="obligatorio">*</span></label>
+                <input type="number" id="precio-producto" name="precio" min="0.01" max="99999" step="0.01" placeholder="Ej. 49.90">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="acciones-formulario">
+            <button type="submit" class="boton boton-acento" id="boton-guardar">Insertar producto</button>
+            <button type="button" class="boton" id="boton-cancelar" hidden>Cancelar edición</button>
+            <button type="button" class="boton" id="boton-restaurar">Restaurar catálogo inicial</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Lista de productos</h2>
+
+        <div class="barra-herramientas">
+          <div class="campo">
+            <label for="buscar-admin">Buscar</label>
+            <input type="search" id="buscar-admin" placeholder="Código, nombre, presentación o línea" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="orden-admin">Ordenar por</label>
+            <select id="orden-admin">
+              <option value="codigo|asc">Código (A → Z)</option>
+              <option value="nombre|asc">Nombre (A → Z)</option>
+              <option value="nombre|desc">Nombre (Z → A)</option>
+              <option value="precio|asc">Precio (menor a mayor)</option>
+              <option value="precio|desc">Precio (mayor a menor)</option>
+              <option value="linea|asc">Línea (A → Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="texto-guia" id="contador-admin" role="status" aria-live="polite"></p>
+
+        <div class="envoltorio-tabla">
+          <table class="tabla-datos">
+            <caption>Catálogo de productos (administración)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Presentación</th>
+                <th scope="col">Línea</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-admin"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+
+      <div>
+        <h4>Acero &amp; Altura</h4>
+        <p>Acabados de construcción, adhesivos, selladores, cintas industriales y sistemas
+           de ascensores y elevadores para proyectos residenciales, comerciales e industriales
+           en la región sur del Perú.</p>
+        <ul class="redes-sociales">
+          <li><a class="boton-red" href="https://www.facebook.com" target="_blank" rel="noopener"
+                 title="Facebook de Acero y Altura (enlace externo)"><span class="icono-red"><img class="icono-claro" src="imagenes/red-facebook-claro.png" alt=""><img class="icono-blanco" src="imagenes/red-facebook-blanco.png" alt=""></span><span class="salto-contenido">Facebook</span></a></li>
+          <li><a class="boton-red" href="https://www.instagram.com" target="_blank" rel="noopener"
+                 title="Instagram de Acero y Altura (enlace externo)"><span class="icono-red"><img class="icono-claro" src="imagenes/red-instagram-claro.png" alt=""><img class="icono-blanco" src="imagenes/red-instagram-blanco.png" alt=""></span><span class="salto-contenido">Instagram</span></a></li>
+          <li><a class="boton-red" href="https://www.linkedin.com" target="_blank" rel="noopener"
+                 title="LinkedIn de Acero y Altura (enlace externo)"><span class="icono-red"><img class="icono-claro" src="imagenes/red-linkedin-claro.png" alt=""><img class="icono-blanco" src="imagenes/red-linkedin-blanco.png" alt=""></span><span class="salto-contenido">LinkedIn</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="Inicio.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="blog.html">Blog de novedades</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Atención al cliente</h4>
+        <ul>
+          <li><a href="Contacto.html">Contacto y cotizaciones</a></li>
+          <li><a href="Registro.html">Registro de clientes</a></li>
+          <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+          <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+          <li><a href="ubicacion.html">Ubicación y horarios</a></li>
+                  <li><a href="cotizacion.html">Cotización y boleta</a></li>
+                  <li><a href="administrar.html">Administrar productos</a></li>
+          <li><a href="terminos.html">Términos y condiciones</a></li>
+        </ul>
+      </div>
+
+      <div class="contacto-pie">
+        <h4>Información de contacto</h4>
+        <p><b>Dirección</b> Av. Principal 540, Cercado &mdash; Arequipa, Perú</p>
+        <p><b>Teléfono</b> (054) 123-456</p>
+        <p><b>Correo</b> ventas@aceroyaltura.pe</p>
+        <p><b>Horario</b> Lunes a sábado, 8:00 a. m. &ndash; 6:00 p. m.</p>
+        <p><span class="punto-estado"></span> Atención de consultas en línea</p>
+      </div>
+
+    </div>
+
+    <div class="franja-legal">
+      &copy; 2026 Acero &amp; Altura &mdash; Taller de Programación Web &mdash; Grupo 04 &mdash; Avance 03.
+      Normativa aplicable:
+      Norma Técnica EM.070 y
+      Ley N.&deg; 29571.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+
+</body>
+</html>
